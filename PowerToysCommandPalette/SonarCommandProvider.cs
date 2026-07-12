@@ -10,7 +10,7 @@ public class SonarCommandProvider : CommandProvider
 
     public SonarCommandProvider()
     {
-        var volIcon = IconHelpers.FromRelativePath(@"Assets\VolumeIcon.jpg");
+        var volIcon = IconHelpers.FromRelativePath(@"Assets\Icon.png");
 
         _commands = new ICommandItem[]
         {

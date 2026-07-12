@@ -64,7 +64,7 @@ public class ControllerForm : Form
         this.FormBorderStyle = FormBorderStyle.FixedSingle;
         this.MaximizeBox = false;
         
-        this.Icon = context.CreateAppIcon();
+        try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
         
         // Header
         headerPanel = new Panel();

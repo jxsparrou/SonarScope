@@ -24,7 +24,15 @@ public class TrayApplicationContext : ApplicationContext
         
         trayIcon = new NotifyIcon();
         trayIcon.Text = "SonarScope";
-        trayIcon.Icon = CreateAppIcon();
+        
+        try
+        {
+            trayIcon.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        }
+        catch 
+        {
+            trayIcon.Icon = SystemIcons.Application;
+        }
         trayIcon.ContextMenu = new ContextMenu(new MenuItem[] { openItem, new MenuItem("-"), exitItem });
         trayIcon.Visible = true;
         trayIcon.DoubleClick += OpenController;
@@ -71,55 +79,6 @@ public class TrayApplicationContext : ApplicationContext
                 ShowQuickEdit();
             }
         }, null);
-    }
-    
-    public Icon CreateAppIcon()
-    {
-        try
-        {
-            using (Bitmap bmp = new Bitmap(16, 16))
-            {
-                using (Graphics g = Graphics.FromImage(bmp))
-                {
-                    g.Clear(Color.Transparent);
-                    
-                    // Background deep blue circle
-                    using (Brush bgBrush = new SolidBrush(Color.FromArgb(15, 120, 240)))
-                    {
-                        g.FillEllipse(bgBrush, 0, 0, 15, 15);
-                    }
-                    
-                    // Outer glowing cyan border
-                    using (Pen borderPen = new Pen(Color.FromArgb(0, 220, 255), 1))
-                    {
-                        g.DrawEllipse(borderPen, 0, 0, 15, 15);
-                    }
-                    
-                    // Draw mini speaker shape
-                    Point[] points = {
-                        new Point(3, 5),
-                        new Point(6, 5),
-                        new Point(9, 2),
-                        new Point(9, 13),
-                        new Point(6, 10),
-                        new Point(3, 10)
-                    };
-                    g.FillPolygon(Brushes.White, points);
-                    
-                    // Wave arcs
-                    using (Pen arcPen = new Pen(Color.White, 1))
-                    {
-                        g.DrawArc(arcPen, 10, 4, 3, 7, -45, 90);
-                        g.DrawArc(arcPen, 10, 2, 5, 11, -45, 90);
-                    }
-                }
-                return Icon.FromHandle(bmp.GetHicon());
-            }
-        }
-        catch
-        {
-            return SystemIcons.Application;
-        }
     }
     
     public bool DiscoverSonarPort()
