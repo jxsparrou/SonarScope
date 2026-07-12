@@ -20,20 +20,20 @@ public class LaunchControllerCommand : InvokableCommand
         string baseDir = AppDomain.CurrentDomain.BaseDirectory;
         
         // 1. Check same directory
-        string localPath = Path.Combine(baseDir, "SonarController.exe");
+        string localPath = Path.Combine(baseDir, "SonarScope.exe");
         if (File.Exists(localPath)) return localPath;
 
         // 2. Search upwards (useful when running from bin/Release/...)
         DirectoryInfo? dir = new DirectoryInfo(baseDir);
         while (dir != null)
         {
-            string searchPath = Path.Combine(dir.FullName, "SonarController.exe");
+            string searchPath = Path.Combine(dir.FullName, "SonarScope.exe");
             if (File.Exists(searchPath)) return searchPath;
             dir = dir.Parent;
         }
 
         // 3. Fallback to relying on system PATH
-        return "SonarController.exe";
+        return "SonarScope.exe";
     }
 
     public override ICommandResult Invoke()

@@ -1,4 +1,4 @@
-# SteelSeries Sonar Controller
+# SonarScope
 
 A lightweight, standalone system tray controller for SteelSeries Sonar. It allows you to adjust volume, toggle mute, configure ChatMix, and swap active physical audio devices instantly without keeping the heavy SteelSeries GG window open.
 
@@ -21,7 +21,7 @@ compile.bat
 This uses the built-in Windows C# compiler (`csc.exe`) to compile the `.exe`. No Visual Studio or heavy SDKs required!
 
 ## How to Use
-1. Run `SonarController.exe`. It will automatically discover your local SteelSeries GG port and connect to it.
+1. Run `SonarScope.exe`. It will automatically discover your local SteelSeries GG port and connect to it.
 2. It runs silently in the system tray. 
 3. **Left-Click** the tray icon for the Quick Mixer.
 4. **Double-Click** the tray icon for the full routing dashboard.
@@ -45,6 +45,22 @@ This project includes a native extension for the new **PowerToys Command Palette
 4. Restart PowerToys and open the Command Palette.
 
 ### Using the Extension
-1. Make sure `SonarController.exe` is running in your system tray.
+1. Make sure `SonarScope.exe` is running in your system tray.
 2. Open PowerToys Command Palette.
 3. The Sonar commands will be available right from your keyboard! You can show the flyout, open the controller, or mute the mic instantly.
+
+---
+
+## Uninstallation
+
+### Uninstalling the Controller
+Since SonarScope is a portable application, uninstalling it is completely manual:
+1. Right-click the SonarScope icon in your system tray and select **Exit**.
+2. Delete the `SonarScope.exe` file and its folder from your computer.
+
+### Uninstalling the PowerToys Extension
+To remove the Command Palette extension from PowerToys:
+1. Completely close PowerToys (right-click its icon in the system tray -> **Exit**).
+2. Open Task Manager and ensure `PowerToys.SonarExtension.exe` is not running in the background. If it is, end the task.
+3. Delete the `PowerToysCommandPalette` folder where you built the extension.
+4. Restart PowerToys. The commands will no longer appear in the Command Palette.

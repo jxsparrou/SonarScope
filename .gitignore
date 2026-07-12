@@ -25,5 +25,5 @@ bld/
 # Specific app ignores
 debug.log
 debug.log.old
-SonarController.exe
+SonarScope.exe
 generate_icon.cs

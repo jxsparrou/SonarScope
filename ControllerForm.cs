@@ -58,7 +58,7 @@ public class ControllerForm : Form
     
     private void InitializeComponent()
     {
-        this.Text = "SteelSeries Sonar Controller";
+        this.Text = "SonarScope";
         this.ClientSize = new Size(712, 475); 
         this.BackColor = Color.FromArgb(17, 19, 26);
         this.FormBorderStyle = FormBorderStyle.FixedSingle;

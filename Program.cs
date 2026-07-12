@@ -6,7 +6,7 @@ using System.IO.Pipes;
 
 public class Program
 {
-    private const string PipeName = "SonarController_IPC_Pipe";
+    private const string PipeName = "SonarScope_IPC_Pipe";
 
     public static void Log(string message)
     {

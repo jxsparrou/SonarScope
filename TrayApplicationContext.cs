@@ -23,7 +23,7 @@ public class TrayApplicationContext : ApplicationContext
         MenuItem exitItem = new MenuItem("Exit", Exit);
         
         trayIcon = new NotifyIcon();
-        trayIcon.Text = "SteelSeries Sonar Controller";
+        trayIcon.Text = "SonarScope";
         trayIcon.Icon = CreateAppIcon();
         trayIcon.ContextMenu = new ContextMenu(new MenuItem[] { openItem, new MenuItem("-"), exitItem });
         trayIcon.Visible = true;
