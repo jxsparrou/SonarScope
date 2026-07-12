@@ -1,7 +1,7 @@
 # PowerShell script to build and install the SonarScope PowerToys Command Palette Extension
 
 $ProjDir = $PSScriptRoot
-$BuildOutDir = Join-Path $ProjDir "bin\Release\net9.0-windows10.0.26100.0"
+$BuildOutDir = Join-Path $ProjDir "PowerToysCommandPalette\bin\Release\net9.0-windows10.0.26100.0"
 
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "         SonarScope PowerToys Command Palette             " -ForegroundColor Cyan
@@ -15,7 +15,7 @@ Stop-Process -Name PowerToys, Microsoft.CmdPal.Ext.PowerToys, Microsoft.CmdPal.U
 
 # 2. Build the extension in Release mode
 Write-Host "Building project via .NET SDK..." -ForegroundColor Yellow
-dotnet build (Join-Path $ProjDir "SonarExtension.csproj") -c Release
+dotnet build (Join-Path $ProjDir "PowerToysCommandPalette\SonarExtension.csproj") -c Release
 if ($LASTEXITCODE -ne 0) {
     Write-Host ""
     Write-Host "❌ Build failed! Please ensure the .NET 9 SDK is installed and correct." -ForegroundColor Red
@@ -26,7 +26,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # 3. Copy Package.appxmanifest to output dir as AppxManifest.xml
 Write-Host "Preparing AppxManifest for registration..." -ForegroundColor Yellow
-$SrcManifest = Join-Path $ProjDir "Package.appxmanifest"
+$SrcManifest = Join-Path $ProjDir "PowerToysCommandPalette\Package.appxmanifest"
 $DestManifest = Join-Path $BuildOutDir "AppxManifest.xml"
 Copy-Item -Path $SrcManifest -Destination $DestManifest -Force
 

@@ -16,7 +16,7 @@ A lightweight, standalone system tray controller for SteelSeries Sonar. It allow
 ## How to Build
 Simply run the included build script in PowerShell:
 ```powershell
-.\compile.ps1
+.\build-app.ps1
 ```
 This uses the built-in Windows C# compiler (`csc.exe`) to compile the `.exe`. No Visual Studio or heavy SDKs required!
 
@@ -35,13 +35,12 @@ This project includes a native extension for the new **PowerToys Command Palette
 
 ### Installing the Extension
 We have included a script to build and register the extension automatically:
-1. Open PowerShell as Administrator.
-2. Navigate to the `PowerToysCommandPalette` directory.
-3. Run the installer script:
+1. Open PowerShell as Administrator in the project root.
+2. Run the installer script:
    ```powershell
-   .\install.ps1
+   .\install-extension.ps1
    ```
-4. Once completed, restart PowerToys.
+3. Once completed, restart PowerToys.
 
 ### Using the Extension
 1. Make sure `SonarScope.exe` is running in your system tray.
@@ -59,10 +58,9 @@ Since SonarScope is a portable application, uninstalling it is completely manual
 
 ### Uninstalling the PowerToys Extension
 To remove the Command Palette extension from PowerToys:
-1. Open PowerShell as Administrator.
-2. Navigate to the `PowerToysCommandPalette` directory.
-3. Run the uninstaller script:
+1. Open PowerShell as Administrator in the project root.
+2. Run the uninstaller script:
    ```powershell
-   .\uninstall.ps1
+   .\uninstall-extension.ps1
    ```
-4. Restart PowerToys. The commands will no longer appear.
+3. Restart PowerToys. The commands will no longer appear.
