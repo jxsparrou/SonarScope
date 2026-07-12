@@ -14,9 +14,9 @@ A lightweight, standalone system tray controller for SteelSeries Sonar. It allow
 - [SteelSeries GG](https://steelseries.com/gg) installed and running, with the Sonar sub-app enabled.
 
 ## How to Build
-Simply run the included build script:
-```bat
-compile.bat
+Simply run the included build script in PowerShell:
+```powershell
+.\compile.ps1
 ```
 This uses the built-in Windows C# compiler (`csc.exe`) to compile the `.exe`. No Visual Studio or heavy SDKs required!
 
